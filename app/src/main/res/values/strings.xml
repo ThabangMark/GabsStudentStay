@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GabsStudentStay</string>
+    <string name="google_maps_key" translatable="false">AIzaSyBp86tTrpzwT-f53SgUtkF0RMNgAP-LHF0</string>
+    <string name="app_tagline">Smart Accommodation Finder</string>
+    <string name="app_location">Gaborone, Botswana</string>
+    <string name="bac_name">Botswana Accountancy College</string>
+    <string name="get_started">Get Started</string>
+    <string name="sign_in">Sign In</string>
+    <string name="sign_out">Sign out</string>
+    <string name="register">Register</string>
+    <string name="create_account">Create Account</string>
+    <string name="student_id_email">Student ID / Email</string>
+    <string name="password">Password</string>
+    <string name="forgot_password">Forgot?</string>
+    <string name="or">or</string>
+    <string name="continue_google">Continue with Google</string>
+    <string name="no_account">No account? </string>
+    <string name="already_registered">Already registered? </string>
+    <string name="full_name">Full name</string>
+    <string name="student_id">Student ID</string>
+    <string name="phone">Phone</string>
+    <string name="min_8_chars">Min. 8 characters</string>
+    <string name="your_full_name">Your full name</string>
+    <string name="bac_email">student@bac.ac.bw</string>
+    <string name="set_preferences">Set preferences</string>
+    <string name="help_find_room">Help us find your perfect room</string>
+    <string name="max_budget">Max budget (P/month)</string>
+    <string name="preferred_areas">Preferred areas</string>
+    <string name="room_type">Room type</string>
+    <string name="alert_match">Alert me when match found</string>
+    <string name="save_continue">Save &amp; continue</string>
+    <string name="browse_all">Browse all</string>
+    <string name="listings">listings</string>
+    <string name="available">Avail.</string>
+    <string name="reserved">Reserved</string>
+    <string name="nav_browse">Browse</string>
+    <string name="nav_bookings">Bookings</string>
+    <string name="nav_alerts">Alerts</string>
+    <string name="nav_profile">Profile</string>
+    <string name="book_room">Book Room</string>
+    <string name="pay_deposit">Pay deposit</string>
+    <string name="chat_landlord">Chat with Landlord</string>
+    <string name="get_directions">Get Directions</string>
+    <string name="add_listing">Add Listing</string>
+    <string name="my_listings">My Listings</string>
+    <string name="manage_bookings">Manage Bookings</string>
+    <string name="switch_to_student">Switch to Student View</string>
+    <string name="post_room">Post Room</string>
+</resources>

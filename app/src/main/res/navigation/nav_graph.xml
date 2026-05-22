@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/browseFragment">
+
+    <fragment
+        android:id="@+id/browseFragment"
+        android:name="com.gabsstudentstay.ui.student.BrowseFragment"
+        android:label="Browse" />
+
+    <fragment
+        android:id="@+id/bookingsFragment"
+        android:name="com.gabsstudentstay.ui.student.BookingsFragment"
+        android:label="Bookings" />
+
+    <fragment
+        android:id="@+id/alertsFragment"
+        android:name="com.gabsstudentstay.ui.student.AlertsFragment"
+        android:label="Alerts" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.gabsstudentstay.ui.student.ProfileFragment"
+        android:label="Profile" />
+
+</navigation>

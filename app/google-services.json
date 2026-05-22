@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "220732898773",
+    "project_id": "gabsstudentstay-53e5a",
+    "storage_bucket": "gabsstudentstay-53e5a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:220732898773:android:eb2570ed89d0d32895515c",
+        "android_client_info": {
+          "package_name": "com.gabsstudentstay"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCndojpQgK5rKK8kNUbbfbHqS18f23Pj9M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
