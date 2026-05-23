@@ -23,7 +23,6 @@ class RegisterActivity : AppCompatActivity() {
         binding = ActivityRegisterBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Show/hide Student ID field based on selected role
         binding.rgRole.setOnCheckedChangeListener { _, checkedId ->
             binding.tilStudentId.visibility =
                 if (checkedId == R.id.rbProvider) View.GONE else View.VISIBLE

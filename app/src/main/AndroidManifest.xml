@@ -55,12 +55,13 @@
             android:windowSoftInputMode="adjustResize"
             android:exported="false" />
 
-        <!-- Provider / Landlord -->
+        <!-- Provider -->
         <activity
-            android:name=".ui.landlord.ProviderDashboardActivity"
+            android:name=".ui.provider.ProviderDashboardActivity"
             android:windowSoftInputMode="adjustResize"
             android:exported="false" />
 
+        <!-- Landlord -->
         <activity
             android:name=".ui.landlord.AddRoomActivity"
             android:windowSoftInputMode="adjustResize"

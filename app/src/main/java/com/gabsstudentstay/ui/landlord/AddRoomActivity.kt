@@ -1,11 +1,13 @@
+package com.gabsstudentstay.ui.landlord
 
-package com.gabsstudentstay.ui.provider
-
+import android.net.Uri
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import com.bumptech.glide.Glide
 import com.gabsstudentstay.databinding.ActivityAddRoomBinding
 import com.gabsstudentstay.model.Room
 import com.gabsstudentstay.repository.RoomRepository
@@ -13,22 +15,35 @@ import com.gabsstudentstay.util.Constants
 import com.gabsstudentstay.viewmodel.AuthViewModel
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.storage.FirebaseStorage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
+import java.util.UUID
 
 class AddRoomActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityAddRoomBinding
     private val authViewModel: AuthViewModel by viewModels()
     private val roomRepo = RoomRepository()
+    private var selectedImageUri: Uri? = null
 
     private val areas = listOf(
         "Block 8", "G-West", "Broadhurst",
         "Phakalane", "Mogoditshane", "Block 9",
         "Block 6", "Other"
     )
+
+    private val pickImage = registerForActivityResult(
+        ActivityResultContracts.GetContent()
+    ) { uri ->
+        uri ?: return@registerForActivityResult
+        selectedImageUri = uri
+        Glide.with(this).load(uri).centerCrop().into(binding.ivRoomPhoto)
+        binding.tvPhotoHint.text = "Photo selected ✓"
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,12 +53,16 @@ class AddRoomActivity : AppCompatActivity() {
         binding.ivBack.setOnClickListener { finish() }
         authViewModel.loadCurrentUser()
 
-        // Populate area spinner
         binding.spinnerArea.adapter = ArrayAdapter(
             this,
             android.R.layout.simple_spinner_dropdown_item,
             areas
         )
+
+        // Photo picker button
+        binding.btnPickPhoto.setOnClickListener {
+            pickImage.launch("image/*")
+        }
 
         binding.btnPostRoom.setOnClickListener {
             val title       = binding.etTitle.text.toString().trim()
@@ -78,31 +97,47 @@ class AddRoomActivity : AppCompatActivity() {
             val user = authViewModel.currentUser.value
 
             val room = Room(
-                title        = title,
-                type         = type,
-                area         = areas[binding.spinnerArea.selectedItemPosition],
-                price        = priceStr.toIntOrNull() ?: 0,
-                deposit      = depositStr.toIntOrNull() ?: 0,
-                description  = description,
-                amenities    = amenities,
-                landlordId   = uid,
-                landlordName = user?.fullName ?: "",
-                landlordPhone= phone,
-                latitude     = latStr.toDoubleOrNull() ?: -24.6588,
-                longitude    = lngStr.toDoubleOrNull() ?: 25.9077,
-                status       = Constants.STATUS_AVAILABLE,
-                postedAt     = Timestamp.now()
+                title         = title,
+                type          = type,
+                area          = areas[binding.spinnerArea.selectedItemPosition],
+                price         = priceStr.toIntOrNull() ?: 0,
+                deposit       = depositStr.toIntOrNull() ?: 0,
+                description   = description,
+                amenities     = amenities,
+                landlordId    = uid,
+                landlordName  = user?.fullName ?: "",
+                landlordPhone = phone,
+                latitude      = latStr.toDoubleOrNull() ?: -24.6588,
+                longitude     = lngStr.toDoubleOrNull() ?: 25.9077,
+                status        = Constants.STATUS_AVAILABLE,
+                postedAt      = Timestamp.now()
             )
-            postRoom(room)
+
+            postRoom(room, selectedImageUri)
         }
     }
 
-    private fun postRoom(room: Room) {
+    private fun postRoom(room: Room, imageUri: Uri?) {
         binding.btnPostRoom.isEnabled = false
         binding.btnPostRoom.text = "Posting…"
+
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                roomRepo.addRoom(room)
+                val imageUrls = mutableListOf<String>()
+
+                // Upload photo if selected
+                if (imageUri != null) {
+                    val ref = FirebaseStorage.getInstance()
+                        .reference
+                        .child("rooms/${UUID.randomUUID()}.jpg")
+                    ref.putFile(imageUri).await()
+                    val url = ref.downloadUrl.await().toString()
+                    imageUrls.add(url)
+                }
+
+                val finalRoom = room.copy(imageUrls = imageUrls)
+                roomRepo.addRoom(finalRoom)
+
                 withContext(Dispatchers.Main) {
                     Toast.makeText(
                         this@AddRoomActivity,

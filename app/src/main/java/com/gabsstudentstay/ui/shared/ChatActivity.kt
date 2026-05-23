@@ -1,4 +1,3 @@
-
 package com.gabsstudentstay.ui.shared
 
 import android.content.Intent
@@ -27,16 +26,16 @@ class ChatActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         chatId = intent.getStringExtra(Constants.EXTRA_CHAT_ID) ?: run { finish(); return }
-        val otherName  = intent.getStringExtra(Constants.EXTRA_OTHER_USER_NAME) ?: "Landlord"
-        val roomTitle  = intent.getStringExtra(Constants.EXTRA_ROOM_TITLE) ?: ""
-        val otherLat   = intent.getDoubleExtra("lat", -24.6588)
-        val otherLng   = intent.getDoubleExtra("lng", 25.9077)
+        val otherUserId = intent.getStringExtra(Constants.EXTRA_OTHER_USER_ID) ?: ""
+        val otherName   = intent.getStringExtra(Constants.EXTRA_OTHER_USER_NAME) ?: "Landlord"
+        val roomTitle   = intent.getStringExtra(Constants.EXTRA_ROOM_TITLE) ?: ""
+        val otherLat    = intent.getDoubleExtra("lat", -24.6588)
+        val otherLng    = intent.getDoubleExtra("lng", 25.9077)
 
         binding.tvChatName.text     = otherName
         binding.tvChatProperty.text = roomTitle
         binding.ivBack.setOnClickListener { finish() }
 
-        // Directions button — opens Google Maps from within chat
         binding.tvGetDirections.setOnClickListener {
             val uri = Uri.parse("google.navigation:q=$otherLat,$otherLng&mode=d")
             val mapsIntent = Intent(Intent.ACTION_VIEW, uri)
@@ -58,7 +57,6 @@ class ChatActivity : AppCompatActivity() {
                 LinearLayoutManager(this).apply { stackFromEnd = true }
             binding.rvMessages.adapter = adapter
 
-            // Real-time messages from Firestore
             chatViewModel.observeMessages(chatId)
             chatViewModel.messages.observe(this) { msgs ->
                 adapter.submitList(msgs) {
@@ -70,7 +68,14 @@ class ChatActivity : AppCompatActivity() {
             binding.ivSend.setOnClickListener {
                 val text = binding.etMessage.text.toString().trim()
                 if (text.isBlank()) return@setOnClickListener
-                chatViewModel.sendMessage(chatId, text, user.fullName)
+                chatViewModel.sendMessage(
+                    chatId       = chatId,
+                    text         = text,
+                    senderName   = user.fullName,
+                    otherUserId  = otherUserId,
+                    otherUserName = otherName,
+                    roomTitle    = roomTitle
+                )
                 binding.etMessage.text?.clear()
             }
         }

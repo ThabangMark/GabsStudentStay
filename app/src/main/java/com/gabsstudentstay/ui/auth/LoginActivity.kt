@@ -5,8 +5,8 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import com.gabsstudentstay.ui.home.MainActivity
 import com.gabsstudentstay.databinding.ActivityLoginBinding
+import com.gabsstudentstay.ui.home.MainActivity
 import com.gabsstudentstay.ui.provider.ProviderDashboardActivity
 import com.gabsstudentstay.util.Constants
 import com.gabsstudentstay.viewmodel.AuthViewModel

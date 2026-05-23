@@ -26,4 +26,10 @@
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
     <color name="transparent">#00000000</color>
+    <color name="ic_launcher_background">#4A3CDB</color>
+
+    <!-- Material TextInput overrides -->
+    <color name="mtrl_textinput_default_box_stroke_color">#4A3CDB</color>
+    <color name="mtrl_textinput_filled_box_default_background_color">#FFFFFF</color>
+    <color name="mtrl_outlined_stroke_color">#4A3CDB</color>
 </resources>

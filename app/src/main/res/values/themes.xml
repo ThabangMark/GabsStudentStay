@@ -9,6 +9,10 @@
         <item name="android:windowBackground">@color/brand_cream</item>
         <item name="android:statusBarColor">@color/brand_purple</item>
         <item name="android:navigationBarColor">@color/brand_cream</item>
+        <item name="android:editTextColor">@color/text_primary</item>
+        <item name="android:textColorHint">@color/text_secondary</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="editTextStyle">@style/Widget.App.TextInputEditText</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.App.MaterialAlertDialog</item>
     </style>
 
@@ -27,14 +31,20 @@
         <item name="cornerRadius">@dimen/button_radius</item>
     </style>
 
+    <style name="Widget.App.TextInputEditText" parent="Widget.MaterialComponents.TextInputEditText.OutlinedBox">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColorHint">@color/text_secondary</item>
+    </style>
+
     <style name="Widget.App.TextInputLayout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-        <item name="boxBackgroundColor">@color/input_background</item>
+        <item name="boxBackgroundColor">@color/white</item>
         <item name="boxStrokeColor">@color/brand_purple</item>
         <item name="boxCornerRadiusTopStart">@dimen/input_radius</item>
         <item name="boxCornerRadiusTopEnd">@dimen/input_radius</item>
         <item name="boxCornerRadiusBottomStart">@dimen/input_radius</item>
         <item name="boxCornerRadiusBottomEnd">@dimen/input_radius</item>
         <item name="hintTextColor">@color/brand_purple</item>
+        <item name="android:textColorHint">@color/text_secondary</item>
     </style>
 
     <style name="Widget.App.Card" parent="Widget.MaterialComponents.CardView">

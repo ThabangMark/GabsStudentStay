@@ -1,4 +1,3 @@
-
 package com.gabsstudentstay.viewmodel
 
 import androidx.lifecycle.LiveData
@@ -6,6 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gabsstudentstay.model.ChatMessage
+import com.gabsstudentstay.model.ChatThread
 import com.gabsstudentstay.util.Constants
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
@@ -23,18 +23,21 @@ class ChatViewModel : ViewModel() {
     private val _messages = MutableLiveData<List<ChatMessage>>()
     val messages: LiveData<List<ChatMessage>> = _messages
 
+    private val _threads = MutableLiveData<List<ChatThread>>()
+    val threads: LiveData<List<ChatThread>> = _threads
+
     private val _sending = MutableLiveData(false)
     val sending: LiveData<Boolean> = _sending
 
-    private var listener: ListenerRegistration? = null
+    private var msgListener: ListenerRegistration? = null
+    private var threadListener: ListenerRegistration? = null
 
-    /** chatId = sorted uid pair e.g. "abc_xyz" */
     fun buildChatId(uid1: String, uid2: String): String =
         listOf(uid1, uid2).sorted().joinToString("_")
 
     fun observeMessages(chatId: String) {
-        listener?.remove()
-        listener = db.collection(Constants.COLLECTION_CHATS)
+        msgListener?.remove()
+        msgListener = db.collection(Constants.COLLECTION_CHATS)
             .document(chatId)
             .collection(Constants.COLLECTION_MESSAGES)
             .orderBy("timestamp", Query.Direction.ASCENDING)
@@ -46,11 +49,35 @@ class ChatViewModel : ViewModel() {
             }
     }
 
-    fun sendMessage(chatId: String, text: String, senderName: String) {
+    fun observeMyThreads() {
         val uid = auth.currentUser?.uid ?: return
+        threadListener?.remove()
+        threadListener = db.collection(Constants.COLLECTION_CHATS)
+            .whereArrayContains("participants", uid)
+            .orderBy("lastMessageTime", Query.Direction.DESCENDING)
+            .addSnapshotListener { snap, err ->
+                if (err != null) return@addSnapshotListener
+                _threads.value = snap?.documents?.mapNotNull {
+                    it.toObject(ChatThread::class.java)?.copy(id = it.id)
+                } ?: emptyList()
+            }
+    }
+
+    fun sendMessage(
+        chatId: String,
+        text: String,
+        senderName: String,
+        otherUserId: String,
+        otherUserName: String,
+        roomTitle: String
+    ) {
+        val uid = auth.currentUser?.uid ?: return
+        if (text.isBlank()) return
         _sending.value = true
+
         viewModelScope.launch {
             try {
+                val now = Timestamp.now()
                 db.collection(Constants.COLLECTION_CHATS)
                     .document(chatId)
                     .collection(Constants.COLLECTION_MESSAGES)
@@ -58,8 +85,22 @@ class ChatViewModel : ViewModel() {
                         senderId   = uid,
                         senderName = senderName,
                         text       = text,
-                        timestamp  = Timestamp.now()
+                        timestamp  = now
                     )).await()
+
+                // Update thread so provider inbox shows latest message
+                db.collection(Constants.COLLECTION_CHATS)
+                    .document(chatId)
+                    .set(mapOf(
+                        "id"               to chatId,
+                        "participants"     to listOf(uid, otherUserId),
+                        "participantNames" to mapOf(uid to senderName, otherUserId to otherUserName),
+                        "roomTitle"        to roomTitle,
+                        "lastMessage"      to text,
+                        "lastMessageTime"  to now,
+                        "lastSenderId"     to uid
+                    ), com.google.firebase.firestore.SetOptions.merge()).await()
+
             } catch (_: Exception) {
             } finally {
                 _sending.value = false
@@ -67,5 +108,9 @@ class ChatViewModel : ViewModel() {
         }
     }
 
-    override fun onCleared() { super.onCleared(); listener?.remove() }
+    override fun onCleared() {
+        super.onCleared()
+        msgListener?.remove()
+        threadListener?.remove()
+    }
 }

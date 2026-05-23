@@ -3,11 +3,11 @@ package com.gabsstudentstay.ui.auth
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import com.gabsstudentstay.databinding.ActivitySplashBinding
 import com.gabsstudentstay.ui.auth.LoginActivity
 import com.gabsstudentstay.ui.auth.RegisterActivity
-import com.gabsstudentstay.databinding.ActivitySplashBinding
-import com.gabsstudentstay.ui.provider.ProviderDashboardActivity
 import com.gabsstudentstay.ui.home.MainActivity
+import com.gabsstudentstay.ui.provider.ProviderDashboardActivity
 import com.gabsstudentstay.util.Constants
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore

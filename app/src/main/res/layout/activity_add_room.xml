@@ -4,17 +4,18 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/brand_cream">
+    android:background="#F5F0E8">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <!-- Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/brand_purple"
+            android:background="#4A3CDB"
             android:orientation="horizontal"
             android:gravity="center_vertical"
             android:padding="16dp">
@@ -24,7 +25,7 @@
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:src="@android:drawable/ic_media_previous"
-                android:tint="@color/white"
+                android:tint="#FFFFFF"
                 android:clickable="true"
                 android:focusable="true"
                 android:contentDescription="Back" />
@@ -34,107 +35,170 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="Post a Room"
-                android:textColor="@color/white"
+                android:textColor="#FFFFFF"
                 android:textSize="20sp"
                 android:textStyle="bold"
                 android:layout_marginStart="12dp" />
         </LinearLayout>
 
+        <!-- Form Card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:background="#FFFFFF"
+            android:layout_margin="16dp"
+            android:padding="16dp"
+            android:elevation="4dp">
 
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
+            <!-- Photo Upload -->
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:hint="Room title *"
-                app:hintTextColor="@color/brand_purple"
-                app:boxStrokeColor="@color/brand_purple"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusBottomEnd="12dp">
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/text_primary"
-                    android:inputType="text" />
-            </com.google.android.material.textfield.TextInputLayout>
+                android:text="Room Photo"
+                android:textColor="#1A1A2E"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
 
+            <ImageView
+                android:id="@+id/ivRoomPhoto"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:scaleType="centerCrop"
+                android:background="#F0F0F0"
+                android:src="@android:drawable/ic_menu_camera" />
+
+            <TextView
+                android:id="@+id/tvPhotoHint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="No photo selected"
+                android:textColor="#999"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="4dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPickPhoto"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Pick Photo"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="16dp"
+                app:backgroundTint="#4A3CDB"
+                app:cornerRadius="20dp" />
+
+            <!-- Room Title -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Room Title *"
+                android:textColor="#1A1A2E"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="4dp" />
+
+            <EditText
+                android:id="@+id/etTitle"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="e.g. Modern Studio Room"
+                android:textColor="#000000"
+                android:textColorHint="#9E9E9E"
+                android:textSize="14sp"
+                android:paddingHorizontal="12dp"
+                android:background="@drawable/bg_edittext"
+                android:inputType="text" />
+
+            <!-- Area -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Area *"
-                android:textColor="@color/text_secondary"
+                android:textColor="#1A1A2E"
                 android:textSize="13sp"
-                android:layout_marginTop="16dp" />
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="4dp" />
 
             <Spinner
                 android:id="@+id/spinnerArea"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:background="@drawable/bg_input_field"
-                android:padding="8dp"
-                android:layout_marginTop="4dp" />
+                android:background="@drawable/bg_edittext"
+                android:paddingHorizontal="12dp"
+                android:popupBackground="#FFFFFF" />
 
+            <!-- Price & Deposit -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:layout_marginTop="16dp">
 
-                <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:hint="Price (P/mo) *"
-                    android:layout_marginEnd="8dp"
-                    app:hintTextColor="@color/brand_purple"
-                    app:boxStrokeColor="@color/brand_purple"
-                    app:boxCornerRadiusTopStart="12dp"
-                    app:boxCornerRadiusTopEnd="12dp"
-                    app:boxCornerRadiusBottomStart="12dp"
-                    app:boxCornerRadiusBottomEnd="12dp">
-                    <com.google.android.material.textfield.TextInputEditText
+                    android:orientation="vertical"
+                    android:layout_marginEnd="8dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Price (P/month) *"
+                        android:textColor="#1A1A2E"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="4dp" />
+                    <EditText
                         android:id="@+id/etPrice"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/text_primary"
+                        android:layout_height="52dp"
+                        android:hint="e.g. 1500"
+                        android:textColor="#000000"
+                        android:textColorHint="#9E9E9E"
+                        android:textSize="14sp"
+                        android:paddingHorizontal="12dp"
+                        android:background="@drawable/bg_edittext"
                         android:inputType="number" />
-                </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
 
-                <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:hint="Deposit (P) *"
-                    app:hintTextColor="@color/brand_purple"
-                    app:boxStrokeColor="@color/brand_purple"
-                    app:boxCornerRadiusTopStart="12dp"
-                    app:boxCornerRadiusTopEnd="12dp"
-                    app:boxCornerRadiusBottomStart="12dp"
-                    app:boxCornerRadiusBottomEnd="12dp">
-                    <com.google.android.material.textfield.TextInputEditText
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Deposit (P) *"
+                        android:textColor="#1A1A2E"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="4dp" />
+                    <EditText
                         android:id="@+id/etDeposit"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/text_primary"
+                        android:layout_height="52dp"
+                        android:hint="e.g. 500"
+                        android:textColor="#000000"
+                        android:textColorHint="#9E9E9E"
+                        android:textSize="14sp"
+                        android:paddingHorizontal="12dp"
+                        android:background="@drawable/bg_edittext"
                         android:inputType="number" />
-                </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
             </LinearLayout>
 
+            <!-- Room Type -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Room type *"
-                android:textColor="@color/text_secondary"
+                android:text="Room Type *"
+                android:textColor="#1A1A2E"
                 android:textSize="13sp"
+                android:textStyle="bold"
                 android:layout_marginTop="16dp" />
 
             <RadioGroup
@@ -148,33 +212,35 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Studio"
-                    android:textColor="@color/text_primary"
+                    android:textColor="#1A1A2E"
                     android:checked="true"
-                    android:buttonTint="@color/brand_purple" />
+                    android:buttonTint="#4A3CDB" />
                 <RadioButton
                     android:id="@+id/rbSingle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Single"
-                    android:textColor="@color/text_primary"
+                    android:textColor="#1A1A2E"
                     android:layout_marginStart="12dp"
-                    android:buttonTint="@color/brand_purple" />
+                    android:buttonTint="#4A3CDB" />
                 <RadioButton
                     android:id="@+id/rb2Bed"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="2-Bed"
-                    android:textColor="@color/text_primary"
+                    android:textColor="#1A1A2E"
                     android:layout_marginStart="12dp"
-                    android:buttonTint="@color/brand_purple" />
+                    android:buttonTint="#4A3CDB" />
             </RadioGroup>
 
+            <!-- Amenities -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Amenities"
-                android:textColor="@color/text_secondary"
+                android:textColor="#1A1A2E"
                 android:textSize="13sp"
+                android:textStyle="bold"
                 android:layout_marginTop="16dp" />
 
             <LinearLayout
@@ -183,25 +249,17 @@
                 android:orientation="horizontal"
                 android:layout_marginTop="6dp">
                 <CheckBox android:id="@+id/cbWifi"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="WiFi"
-                    android:textColor="@color/text_primary"
-                    android:buttonTint="@color/brand_purple" />
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="WiFi" android:textColor="#1A1A2E"
+                    android:buttonTint="#4A3CDB" />
                 <CheckBox android:id="@+id/cbWater"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Water"
-                    android:textColor="@color/text_primary"
-                    android:buttonTint="@color/brand_purple"
-                    android:layout_marginStart="8dp" />
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Water" android:textColor="#1A1A2E"
+                    android:buttonTint="#4A3CDB" android:layout_marginStart="8dp" />
                 <CheckBox android:id="@+id/cbSecurity"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Security"
-                    android:textColor="@color/text_primary"
-                    android:buttonTint="@color/brand_purple"
-                    android:layout_marginStart="8dp" />
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Security" android:textColor="#1A1A2E"
+                    android:buttonTint="#4A3CDB" android:layout_marginStart="8dp" />
             </LinearLayout>
 
             <LinearLayout
@@ -210,125 +268,139 @@
                 android:orientation="horizontal"
                 android:layout_marginTop="4dp">
                 <CheckBox android:id="@+id/cbKitchen"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Kitchen"
-                    android:textColor="@color/text_primary"
-                    android:buttonTint="@color/brand_purple" />
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Kitchen" android:textColor="#1A1A2E"
+                    android:buttonTint="#4A3CDB" />
                 <CheckBox android:id="@+id/cbFurnished"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Furnished"
-                    android:textColor="@color/text_primary"
-                    android:buttonTint="@color/brand_purple"
-                    android:layout_marginStart="8dp" />
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Furnished" android:textColor="#1A1A2E"
+                    android:buttonTint="#4A3CDB" android:layout_marginStart="8dp" />
                 <CheckBox android:id="@+id/cbParking"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Parking"
-                    android:textColor="@color/text_primary"
-                    android:buttonTint="@color/brand_purple"
-                    android:layout_marginStart="8dp" />
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Parking" android:textColor="#1A1A2E"
+                    android:buttonTint="#4A3CDB" android:layout_marginStart="8dp" />
             </LinearLayout>
 
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
+            <!-- Phone -->
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:hint="Contact phone"
+                android:text="Contact Phone"
+                android:textColor="#1A1A2E"
+                android:textSize="13sp"
+                android:textStyle="bold"
                 android:layout_marginTop="16dp"
-                app:hintTextColor="@color/brand_purple"
-                app:boxStrokeColor="@color/brand_purple"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusBottomEnd="12dp">
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etPhone"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/text_primary"
-                    android:inputType="phone" />
-            </com.google.android.material.textfield.TextInputLayout>
+                android:layout_marginBottom="4dp" />
 
+            <EditText
+                android:id="@+id/etPhone"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:hint="e.g. +267 75 123 456"
+                android:textColor="#000000"
+                android:textColorHint="#9E9E9E"
+                android:textSize="14sp"
+                android:paddingHorizontal="12dp"
+                android:background="@drawable/bg_edittext"
+                android:inputType="phone" />
+
+            <!-- Lat & Lng -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:layout_marginTop="16dp">
-                <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+
+                <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:hint="Latitude"
-                    android:layout_marginEnd="8dp"
-                    app:hintTextColor="@color/brand_purple"
-                    app:boxStrokeColor="@color/brand_purple"
-                    app:boxCornerRadiusTopStart="12dp"
-                    app:boxCornerRadiusTopEnd="12dp"
-                    app:boxCornerRadiusBottomStart="12dp"
-                    app:boxCornerRadiusBottomEnd="12dp">
-                    <com.google.android.material.textfield.TextInputEditText
+                    android:orientation="vertical"
+                    android:layout_marginEnd="8dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Latitude"
+                        android:textColor="#1A1A2E"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="4dp" />
+                    <EditText
                         android:id="@+id/etLatitude"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/text_primary"
-                        android:inputType="numberDecimal" />
-                </com.google.android.material.textfield.TextInputLayout>
-                <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:layout_height="52dp"
+                        android:hint="e.g. -24.65"
+                        android:textColor="#000000"
+                        android:textColorHint="#9E9E9E"
+                        android:textSize="14sp"
+                        android:paddingHorizontal="12dp"
+                        android:background="@drawable/bg_edittext"
+                        android:inputType="numberDecimal|numberSigned" />
+                </LinearLayout>
+
+                <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:hint="Longitude"
-                    app:hintTextColor="@color/brand_purple"
-                    app:boxStrokeColor="@color/brand_purple"
-                    app:boxCornerRadiusTopStart="12dp"
-                    app:boxCornerRadiusTopEnd="12dp"
-                    app:boxCornerRadiusBottomStart="12dp"
-                    app:boxCornerRadiusBottomEnd="12dp">
-                    <com.google.android.material.textfield.TextInputEditText
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Longitude"
+                        android:textColor="#1A1A2E"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="4dp" />
+                    <EditText
                         android:id="@+id/etLongitude"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/text_primary"
+                        android:layout_height="52dp"
+                        android:hint="e.g. 25.91"
+                        android:textColor="#000000"
+                        android:textColorHint="#9E9E9E"
+                        android:textSize="14sp"
+                        android:paddingHorizontal="12dp"
+                        android:background="@drawable/bg_edittext"
                         android:inputType="numberDecimal" />
-                </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
             </LinearLayout>
 
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
+            <!-- Description -->
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:hint="Description"
+                android:text="Description"
+                android:textColor="#1A1A2E"
+                android:textSize="13sp"
+                android:textStyle="bold"
                 android:layout_marginTop="16dp"
-                app:hintTextColor="@color/brand_purple"
-                app:boxStrokeColor="@color/brand_purple"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusBottomEnd="12dp">
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etDescription"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/text_primary"
-                    android:inputType="textMultiLine"
-                    android:minLines="3" />
-            </com.google.android.material.textfield.TextInputLayout>
+                android:layout_marginBottom="4dp" />
 
+            <EditText
+                android:id="@+id/etDescription"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:hint="Describe the room, nearby facilities, availability…"
+                android:textColor="#000000"
+                android:textColorHint="#9E9E9E"
+                android:textSize="14sp"
+                android:padding="12dp"
+                android:gravity="top"
+                android:background="@drawable/bg_edittext"
+                android:inputType="textMultiLine" />
+
+            <!-- Post Button -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnPostRoom"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:text="POST ROOM"
-                android:textColor="@color/white"
+                android:text="Post Room"
+                android:textColor="#FFFFFF"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:layout_marginTop="28dp"
-                android:layout_marginBottom="16dp"
-                app:backgroundTint="@color/brand_purple"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="8dp"
+                app:backgroundTint="#4A3CDB"
                 app:cornerRadius="28dp" />
 
         </LinearLayout>
